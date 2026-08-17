@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CirclePay Wallet</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+<div class="auth-container" id="authScreen">
+
+
+    <div class="auth-box" id="loginBox">
+
+        <div class="auth-logo">
+            <i class="fa-solid fa-wallet"></i>
+        </div>
+
+        <h1>Welcome Back</h1>
+
+        <p class="auth-subtitle">
+            Login to your CirclePay account
+        </p>
+
+        <form onsubmit="login(event)">
+
+            <label>Email</label>
+
+            <div class="input-box">
+                <i class="fa-regular fa-envelope"></i>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+
+            <label>Password</label>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    onclick="togglePassword('loginPassword', this)"
+                >
+                    <i class="fa-regular fa-eye"></i>
+                </button>
+
+            </div>
+
+
+            <button class="auth-button" type="submit">
+
+                <i class="fa-solid fa-right-to-bracket"></i>
+
+                Login
+
+            </button>
+
+        </form>
+
+
+        <p class="switch-auth">
+
+            Don't have an account?
+
+            <button onclick="showSignup()">
+                Sign Up
+            </button>
+
+        </p>
+
+    </div>
+
+
+    <!-- SIGN UP -->
+
+    <div class="auth-box hidden" id="signupBox">
+
+        <div class="auth-logo">
+            <i class="fa-solid fa-wallet"></i>
+        </div>
+
+        <h1>Create Account</h1>
+
+        <p class="auth-subtitle">
+            Create your PayFlow demo account
+        </p>
+
+
+        <form onsubmit="signup(event)">
+
+            <label>Full Name</label>
+
+            <div class="input-box">
+
+                <i class="fa-regular fa-user"></i>
+
+                <input
+                    type="text"
+                    id="signupName"
+                    placeholder="Enter your name"
+                    required
+                >
+
+            </div>
+
+
+            <label>Email</label>
+
+            <div class="input-box">
+
+                <i class="fa-regular fa-envelope"></i>
+
+                <input
+                    type="email"
+                    id="signupEmail"
+                    placeholder="Enter your email"
+                    required
+                >
+
+            </div>
+
+
+            <label>Password</label>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                    type="password"
+                    id="signupPassword"
+                    placeholder="Create a password"
+                    minlength="6"
+                    required
+                >
+
+                <button
+                    type="button"
+                    onclick="togglePassword('signupPassword', this)"
+                >
+                    <i class="fa-regular fa-eye"></i>
+                </button>
+
+            </div>
+
+
+            <label>Confirm Password</label>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm your password"
+                    minlength="6"
+                    required
+                >
+
+            </div>
+
+
+            <button class="auth-button" type="submit">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                Create Account
+
+            </button>
+
+        </form>
+
+
+        <p class="switch-auth">
+
+            Already have an account?
+
+            <button onclick="showLogin()">
+                Login
+            </button>
+
+        </p>
+
+    </div>
+
+</div>
+
+<div class="app">
+
+    <header class="header">
+
+        <div class="user-info">
+            <div class="avatar">
+                M
+            </div>
+
+            <div>
+                <small>Good morning</small>
+                <h3>Fawaz Muhammad</h3>
+            </div>
+        </div>
+
+        <button class="header-icon" onclick="notifications()">
+            <i class="fa-regular fa-bell"></i>
+            <span class="notification"></span>
+        </button>
+
+    </header>
+
+    <main>
+
+        <section class="page active" id="home">
+
+            <!-- Balance -->
+
+            <div class="balance-card">
+
+                <div class="balance-header">
+
+                    <span>Available Balance</span>
+
+                    <button onclick="toggleBalance()">
+                        <i class="fa-regular fa-eye" id="eyeIcon"></i>
+                    </button>
+
+                </div>
+
+                <h1 id="balance">
+                    ₦125,450.00
+                </h1>
+
+                <div class="wallet-id">
+
+                    <span>
+                        Wallet ID: FP203948
+                    </span>
+
+                    <button onclick="copyWalletID()">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="quick-actions">
+
+                <button onclick="openModal('transferModal')">
+
+                    <div class="quick-icon">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </div>
+
+                    <span>Transfer</span>
+
+                </button>
+
+
+                <button onclick="openModal('airtimeModal')">
+
+                    <div class="quick-icon">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+
+                    <span>Airtime</span>
+
+                </button>
+
+
+                <button onclick="openModal('dataModal')">
+
+                    <div class="quick-icon">
+                        <i class="fa-solid fa-wifi"></i>
+                    </div>
+
+                    <span>Data</span>
+
+                </button>
+
+
+                <button onclick="openModal('billsModal')">
+
+                    <div class="quick-icon">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                    </div>
+
+                    <span>Bills</span>
+
+                </button>
+
+            </div>
+
+            <div class="section-heading">
+
+                <h3>Services</h3>
+
+                <button onclick="showToast('All services opened')">
+                    See all
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </div>
+
+
+            <div class="services">
+
+                <button onclick="openModal('transferModal')">
+
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+
+                    <span>Send Money</span>
+
+                </button>
+
+
+                <button onclick="openModal('airtimeModal')">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    <span>Airtime</span>
+
+                </button>
+
+
+                <button onclick="openModal('dataModal')">
+
+                    <i class="fa-solid fa-globe"></i>
+
+                    <span>Internet</span>
+
+                </button>
+
+
+                <button onclick="openModal('billsModal')">
+
+                    <i class="fa-solid fa-lightbulb"></i>
+
+                    <span>Electricity</span>
+
+                </button>
+
+
+                <button onclick="showToast('TV subscription demo opened')">
+
+                    <i class="fa-solid fa-tv"></i>
+
+                    <span>TV</span>
+
+                </button>
+
+
+                <button onclick="showToast('Savings demo opened')">
+
+                    <i class="fa-solid fa-piggy-bank"></i>
+
+                    <span>Savings</span>
+
+                </button>
+
+
+                <button onclick="showToast('Loan demo opened')">
+
+                    <i class="fa-solid fa-hand-holding-dollar"></i>
+
+                    <span>Loan</span>
+
+                </button>
+
+
+                <button onclick="showToast('More services coming soon')">
+
+                    <i class="fa-solid fa-ellipsis"></i>
+
+                    <span>More</span>
+
+                </button>
+
+            </div>
+
+
+            <div class="section-heading">
+
+                <h3>Recent Transactions</h3>
+
+                <button onclick="viewTransactions()">
+                    See all
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </div>
+
+
+            <div class="transactions" id="transactions"></div>
+
+        </section>
+
+
+        <section class="page" id="rewards">
+
+            <div class="page-title">
+
+                <h2>Rewards</h2>
+
+                <p>
+                    Earn points from your activities.
+                </p>
+
+            </div>
+
+
+            <div class="reward-card">
+
+                <div class="reward-top">
+
+                    <div>
+                        <span>Reward Points</span>
+
+                        <h1 id="points">
+                            2,450
+                        </h1>
+                    </div>
+
+                    <i class="fa-solid fa-gift"></i>
+
+                </div>
+
+                <p>
+                    Use your points for exciting rewards.
+                </p>
+
+            </div>
+
+
+            <div class="reward-box">
+
+                <div class="reward-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <div class="reward-text">
+
+                    <h3>Daily Check-in</h3>
+
+                    <p>
+                        Check in daily and earn points.
+                    </p>
+
+                </div>
+
+                <button id="claimButton" onclick="claimReward()">
+                    Claim
+                </button>
+
+            </div>
+
+
+            <div class="reward-box">
+
+                <div class="reward-icon">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+
+                <div class="reward-text">
+
+                    <h3>Achievements</h3>
+
+                    <p>
+                        Complete activities to earn points.
+                    </p>
+
+                </div>
+
+                <button onclick="showToast('Achievements opened')">
+                    View
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <section class="page" id="finance">
+
+            <div class="page-title">
+
+                <h2>Finance</h2>
+
+                <p>
+                    Manage your money in one place.
+                </p>
+
+            </div>
+
+
+            <div class="finance-card">
+
+                <div class="finance-icon">
+                    <i class="fa-solid fa-piggy-bank"></i>
+                </div>
+
+                <div class="finance-info">
+
+                    <span>Total Savings</span>
+
+                    <h2>
+                        ₦350,000.00
+                    </h2>
+
+                </div>
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+            </div>
+
+
+            <div class="finance-card">
+
+                <div class="finance-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+
+                <div class="finance-info">
+
+                    <span>Investment</span>
+
+                    <h2>
+                        ₦75,000.00
+                    </h2>
+
+                </div>
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+            </div>
+
+
+            <div class="finance-card">
+
+                <div class="finance-icon">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+
+                <div class="finance-info">
+
+                    <span>Monthly Budget</span>
+
+                    <h2>
+                        ₦180,000.00
+                    </h2>
+
+                </div>
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+            </div>
+
+
+            <button
+                class="main-button"
+                onclick="showToast('Savings demo opened')"
+            >
+
+                <i class="fa-solid fa-plus"></i>
+
+                Create Savings Plan
+
+            </button>
+
+        </section>
+
+        <section class="page" id="cards">
+
+            <div class="page-title">
+
+                <h2>Cards</h2>
+
+                <p>
+                    Manage your virtual cards.
+                </p>
+
+            </div>
+
+
+            <div class="virtual-card">
+
+                <div class="card-header">
+
+                    <strong>CirclePay</strong>
+
+                    <span>VIRTUAL</span>
+
+                </div>
+
+
+                <i class="fa-solid fa-sim-card card-chip"></i>
+
+
+                <div class="card-number">
+                    •••• •••• •••• 5692
+                </div>
+
+
+                <div class="card-footer">
+
+                    <div>
+
+                        <small>CARD HOLDER</small>
+
+                        <strong>DEMO USER</strong>
+
+                    </div>
+
+                    <div>
+
+                        <small>EXPIRES</small>
+
+                        <strong>12/29</strong>
+
+                    </div>
+
+                    <i class="fa-brands fa-cc-visa"></i>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="main-button"
+                onclick="createCard()"
+            >
+
+                <i class="fa-solid fa-plus"></i>
+
+                Create Virtual Card
+
+            </button>
+
+
+            <button
+                class="outline-button"
+                onclick="showToast('Card management opened')"
+            >
+
+                <i class="fa-solid fa-gear"></i>
+
+                Manage Card
+
+            </button>
+
+        </section>
+
+        <section class="page" id="me">
+
+            <div class="profile">
+
+                <div class="profile-avatar">
+                    M
+                </div>
+
+                <h2>
+                    Fawaz Muhammad
+                </h2>
+
+                <p>
+                    Wallet ID: FP203948
+                </p>
+
+            </div>
+
+
+            <div class="menu">
+
+                <button onclick="showToast('Profile opened')">
+
+                    <div class="menu-icon">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+
+                    <span>Profile</span>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </button>
+
+
+                <button onclick="showToast('Security settings opened')">
+
+                    <div class="menu-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <span>Security</span>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </button>
+
+
+                <button onclick="showToast('Notification settings opened')">
+
+                    <div class="menu-icon">
+                        <i class="fa-regular fa-bell"></i>
+                    </div>
+
+                    <span>Notifications</span>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </button>
+
+
+                <button onclick="showToast('Help center opened')">
+
+                    <div class="menu-icon">
+                        <i class="fa-regular fa-circle-question"></i>
+                    </div>
+
+                    <span>Help Center</span>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </button>
+
+
+                <button onclick="resetDemo()">
+
+                    <div class="menu-icon">
+                        <i class="fa-solid fa-rotate"></i>
+                    </div>
+
+                    <span>Reset Demo</span>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+                </button>
+
+
+                <button onclick="logout()">
+
+                    <div class="menu-icon">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </div>
+
+                    <span>Logout</span>
+
+                    <i class="fa-solid fa-chevron-right"></i>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <nav class="bottom-nav">
+
+        <button
+            class="nav-item active"
+            onclick="navigate('home', this)"
+        >
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </button>
+
+
+        <button
+            class="nav-item"
+            onclick="navigate('rewards', this)"
+        >
+            <i class="fa-solid fa-gift"></i>
+            <span>Rewards</span>
+        </button>
+
+
+        <button
+            class="nav-item"
+            onclick="navigate('finance', this)"
+        >
+            <i class="fa-solid fa-wallet"></i>
+            <span>Finance</span>
+        </button>
+
+
+        <button
+            class="nav-item"
+            onclick="navigate('cards', this)"
+        >
+            <i class="fa-solid fa-credit-card"></i>
+            <span>Cards</span>
+        </button>
+
+
+        <button
+            class="nav-item"
+            onclick="navigate('me', this)"
+        >
+            <i class="fa-regular fa-user"></i>
+            <span>Me</span>
+        </button>
+
+    </nav>
+
+</div>
+
+
+<div class="modal" id="transferModal">
+
+    <div class="modal-box">
+
+        <button
+            class="close"
+            onclick="closeModal('transferModal')"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <h2>Transfer Money</h2>
+
+        <p>Demo transaction</p>
+
+        <label>Recipient Name</label>
+
+        <input
+            id="recipient"
+            type="text"
+            placeholder="Enter recipient"
+        >
+
+        <label>Account Number</label>
+
+        <input
+            id="account"
+            type="text"
+            maxlength="10"
+            placeholder="10 digit account number"
+        >
+
+        <label>Amount</label>
+
+        <input
+            id="transferAmount"
+            type="number"
+            placeholder="₦0.00"
+        >
+
+        <button
+            class="main-button"
+            onclick="transferMoney()"
+        >
+
+            <i class="fa-solid fa-paper-plane"></i>
+
+            Transfer
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<div class="modal" id="airtimeModal">
+
+    <div class="modal-box">
+
+        <button
+            class="close"
+            onclick="closeModal('airtimeModal')"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <h2>Buy Airtime</h2>
+
+        <p>Demo purchase</p>
+
+        <label>Phone Number</label>
+
+        <input
+            id="airtimePhone"
+            type="tel"
+            placeholder="08012345678"
+        >
+
+        <label>Amount</label>
+
+        <input
+            id="airtimeAmount"
+            type="number"
+            placeholder="₦0.00"
+        >
+
+        <button
+            class="main-button"
+            onclick="buyAirtime()"
+        >
+
+            <i class="fa-solid fa-mobile-screen-button"></i>
+
+            Buy Airtime
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<div class="modal" id="dataModal">
+
+    <div class="modal-box">
+
+        <button
+            class="close"
+            onclick="closeModal('dataModal')"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <h2>Buy Data</h2>
+
+        <p>Demo purchase</p>
+
+        <label>Phone Number</label>
+
+        <input
+            id="dataPhone"
+            type="tel"
+            placeholder="08012345678"
+        >
+
+        <label>Data Plan</label>
+
+        <select id="dataPlan">
+
+            <option value="1000">
+                1GB - ₦1,000
+            </option>
+
+            <option value="2000">
+                2GB - ₦2,000
+            </option>
+
+            <option value="5000">
+                5GB - ₦5,000
+            </option>
+
+        </select>
+
+        <button
+            class="main-button"
+            onclick="buyData()"
+        >
+
+            <i class="fa-solid fa-wifi"></i>
+
+            Buy Data
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<div class="modal" id="billsModal">
+
+    <div class="modal-box">
+
+        <button
+            class="close"
+            onclick="closeModal('billsModal')"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <h2>Pay Bills</h2>
+
+        <p>Demo bill payment</p>
+
+        <label>Bill Type</label>
+
+        <select id="billType">
+
+            <option>Electricity</option>
+            <option>TV Subscription</option>
+            <option>Internet</option>
+
+        </select>
+
+        <label>Customer ID</label>
+
+        <input
+            id="customerID"
+            type="text"
+            placeholder="Customer ID"
+        >
+
+        <label>Amount</label>
+
+        <input
+            id="billAmount"
+            type="number"
+            placeholder="₦0.00"
+        >
+
+        <button
+            class="main-button"
+            onclick="payBill()"
+        >
+
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+
+            Pay Bill
+
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<div id="toast"></div>
+
+
+<script src="index.js"></script>
+
+</body>
+</html>
